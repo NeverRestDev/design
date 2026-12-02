@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DOCUMENT, inject, input } from '@angular/core';
+import { warnIfStylesMissing } from '@neverrest/angular/core';
+
 
 const INDEX_DIGITS = 2;
 
@@ -14,6 +16,10 @@ const INDEX_DIGITS = 2;
   `,
 })
 export class NrEyebrow {
+  constructor() {
+    warnIfStylesMissing(inject(DOCUMENT));
+  }
+
   readonly index = input<number>();
 
   protected readonly prefix = computed(() => {

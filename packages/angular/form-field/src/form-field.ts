@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, Directive, ElementRef, computed, contentChild, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, contentChild, Directive, DOCUMENT, effect, ElementRef, inject, input, signal } from '@angular/core';
+import { warnIfStylesMissing } from '@neverrest/angular/core';
+
 
 let nextId = 0;
 const uniqueId = (prefix: string) => `${prefix}-${nextId++}`;
@@ -48,6 +50,7 @@ export class NrFormField {
   });
 
   constructor() {
+    warnIfStylesMissing(inject(DOCUMENT));
     effect(() => {
       const control = this.control();
       control.describedBy.set(this.describedBy());

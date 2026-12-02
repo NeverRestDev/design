@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DOCUMENT, inject, input } from '@angular/core';
+import { warnIfStylesMissing } from '@neverrest/angular/core';
+
 
 export type NrBadgeTone = 'violet' | 'cyan' | 'orange' | 'neutral';
 
@@ -9,6 +11,10 @@ export type NrBadgeTone = 'violet' | 'cyan' | 'orange' | 'neutral';
   host: { '[class]': 'hostClass()' },
 })
 export class NrBadge {
+  constructor() {
+    warnIfStylesMissing(inject(DOCUMENT));
+  }
+
   readonly tone = input<NrBadgeTone>('neutral');
 
   protected readonly hostClass = computed(() => `nr-badge nr-badge--${this.tone()}`);
