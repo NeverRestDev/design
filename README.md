@@ -41,6 +41,8 @@ pnpm add @neverrest/css @neverrest/assets   # + @neverrest/angular for Angular a
 @import '@neverrest/css';
 ```
 
+With Tailwind v4, declare `@layer theme, base, nr, components, utilities;` before importing Tailwind — see [Components](guidelines/components.md#with-tailwind-v4).
+
 ## Working in this repo
 
 ```sh
