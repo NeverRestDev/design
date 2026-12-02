@@ -17,7 +17,7 @@ NeverRest is a Swiss gaming community from Bern. This repo defines how it looks 
 Claude Code — install the skill. It loads a ~30-line index and opens only the topic a task needs; nothing is copied into memory.
 
 ```text
-/plugin marketplace add NeverRestDev/neverrest-design
+/plugin marketplace add NeverRestDev/design
 /plugin install neverrest-brand@neverrest
 ```
 

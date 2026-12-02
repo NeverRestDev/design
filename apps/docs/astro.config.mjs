@@ -28,10 +28,10 @@ export default defineConfig({
       logo: { src: './src/assets/astronaut.png', alt: 'NeverRest astronaut' },
       favicon: '/brand-assets/favicon/favicon.ico',
       social: [
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/NeverRestDev/neverrest-design' },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/NeverRestDev/design' },
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/SabFsKS5du' },
       ],
-      editLink: { baseUrl: 'https://github.com/NeverRestDev/neverrest-design/edit/main/guidelines/' },
+      editLink: { baseUrl: 'https://github.com/NeverRestDev/design/edit/main/guidelines/' },
       // Components only: the @neverrest/css base (reset, typography) would restyle Starlight's own UI.
       customCss: [
         './src/styles/layers.css',
