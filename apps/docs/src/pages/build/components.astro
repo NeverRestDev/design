@@ -1,0 +1,81 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import Example from '../../components/Example.astro';
+
+const examples = [
+  {
+    title: 'Button',
+    html: `<button class="nr-button nr-button--primary">Join our Discord</button>
+<button class="nr-button nr-button--secondary">Explore</button>
+<button class="nr-button nr-button--ghost">Back to orbit</button>`,
+    angular: `<button nrButton>Join our Discord</button>
+<button nrButton variant="secondary">Explore</button>
+<button nrButton variant="ghost">Back to orbit</button>`,
+  },
+  {
+    title: 'Card',
+    html: `<article class="nr-card">
+  <span class="nr-eyebrow">MODULE_01</span>
+  <h3>PLAY.</h3>
+  <p>Find a duo, fill the squad, or jump into the game everyone is on tonight.</p>
+</article>`,
+    angular: `<nr-card>
+  <nr-eyebrow>MODULE_01</nr-eyebrow>
+  <h3>PLAY.</h3>
+  <p>Find a duo, fill the squad, or jump into the game everyone is on tonight.</p>
+</nr-card>`,
+  },
+  {
+    title: 'Badge',
+    html: `<span class="nr-badge nr-badge--violet">LVL 12</span>
+<span class="nr-badge nr-badge--cyan">Comms open</span>
+<span class="nr-badge nr-badge--orange">Live</span>
+<span class="nr-badge nr-badge--neutral">Mercury</span>`,
+    angular: `<nr-badge tone="violet">LVL 12</nr-badge>
+<nr-badge tone="cyan">Comms open</nr-badge>
+<nr-badge tone="orange">Live</nr-badge>
+<nr-badge>Mercury</nr-badge>`,
+  },
+  {
+    title: 'Form field',
+    html: `<div class="nr-field">
+  <label class="nr-field__label" for="discord-name">Discord name</label>
+  <input class="nr-input" id="discord-name" aria-describedby="discord-name-hint" placeholder="cosmo" />
+  <span class="nr-field__hint" id="discord-name-hint">As shown on the server</span>
+</div>
+<div class="nr-field">
+  <label class="nr-field__label" for="birthday">Birthday</label>
+  <input class="nr-input" id="birthday" aria-invalid="true" aria-describedby="birthday-error" />
+  <span class="nr-field__error" id="birthday-error">Cosmo needs a date.</span>
+</div>`,
+    angular: `<nr-form-field label="Discord name" hint="As shown on the server">
+  <input nrInput placeholder="cosmo" />
+</nr-form-field>
+<nr-form-field label="Birthday" [error]="'Cosmo needs a date.'">
+  <input nrInput />
+</nr-form-field>`,
+  },
+  {
+    title: 'Eyebrow and section heading',
+    html: `<header class="nr-section-heading">
+  <span class="nr-section-heading__eyebrow">02 / SIGNAL DETECTED</span>
+  <h2 class="nr-section-heading__title">A little space. For <em>everyone.</em></h2>
+</header>
+<span class="nr-eyebrow">CH-01 / CONNECTION STABLE</span>`,
+    angular: `<nr-eyebrow [index]="2">Signal detected</nr-eyebrow>
+<!-- Section heading: CSS only, use the HTML above -->`,
+  },
+];
+---
+
+<StarlightPage frontmatter={{ title: 'Component examples', description: 'Live NeverRest components with HTML and Angular snippets.' }}>
+  <p>Every example below is rendered with <code>@neverrest/css</code>. Angular components apply the same classes.</p>
+  {
+    examples.map((example) => (
+      <>
+        <h2>{example.title}</h2>
+        <Example html={example.html} angular={example.angular} />
+      </>
+    ))
+  }
+</StarlightPage>

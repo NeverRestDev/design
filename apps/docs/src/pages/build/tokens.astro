@@ -1,0 +1,37 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { loadTokens } from '../../../../../scripts/lib/load-tokens.mjs';
+import { TOKENS_DIR } from '../../repo';
+
+const tokens = Object.entries(await loadTokens(TOKENS_DIR));
+const colors = tokens.filter(([path]) => path.startsWith('color.') || path.startsWith('discord.'));
+const families = tokens.filter(([path]) => path.startsWith('font.family.'));
+const cssVar = (path: string) => `--nr-${path.replaceAll('.', '-')}`;
+const SPECIMEN = 'Come for the game. Stay for the people.';
+---
+
+<StarlightPage frontmatter={{ title: 'Tokens', description: 'Every NeverRest design token, generated from tokens/*.json.' }}>
+  <p>Generated from <code>tokens/*.json</code>. Use the CSS variable in code and the semantic name in design.</p>
+  <h2>Colors</h2>
+  <table>
+    <thead><tr><th></th><th>Token</th><th>CSS variable</th><th>Value</th><th>Tier</th></tr></thead>
+    <tbody>
+      {colors.map(([path, token]) => (
+        <tr>
+          <td><span class="nr-swatch" style={`background:${token.value}`} /></td>
+          <td><code>{path}</code></td>
+          <td><code>{cssVar(path)}</code></td>
+          <td><code>{token.value}</code></td>
+          <td>{token.tier}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <h2>Type</h2>
+  {families.map(([path, token]) => (
+    <div class="not-content nr-example" style="display:block">
+      <span class="nr-eyebrow">{path} · {token.raw[0]}</span>
+      <p style={`font-family:${token.value};font-size:1.75rem;margin:0.5rem 0 0;${path.endsWith('display') ? 'text-transform:uppercase;font-weight:800' : ''}`}>{SPECIMEN}</p>
+    </div>
+  ))}
+</StarlightPage>
