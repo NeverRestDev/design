@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
+import { warnIfStylesMissing } from '@neverrest/angular/core';
+
 
 @Component({
   selector: 'nr-card',
@@ -6,4 +8,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'nr-card' },
 })
-export class NrCard {}
+export class NrCard {
+  constructor() {
+    warnIfStylesMissing(inject(DOCUMENT));
+  }
+}
