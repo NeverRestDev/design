@@ -21,7 +21,7 @@ The logo is the **pixel astronaut**: white suit with violet shading, cyan visor,
 
 ## Usage
 
-- Keep pixel art **crisp**: scale only by whole multiples, nearest-neighbour. Never blur, smooth or vectorize by tracing.
+- Use the largest file you need and only scale **down**. Never upscale, blur or vectorize by tracing — the files are not native pixel grids, so upscaling makes them muddy.
 - Place on dark backgrounds (`bg`, `surface`, starfield). Leave clear space of at least ¼ of the logo's width.
 - Don't recolor, rotate (beyond the floating lean), stretch, outline or add shadows.
 - Don't redraw the mascots in another style.
