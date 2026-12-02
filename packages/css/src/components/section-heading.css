@@ -1,0 +1,29 @@
+@layer nr {
+  .nr-section-heading {
+    display: grid;
+    gap: var(--nr-space-3);
+  }
+
+  .nr-section-heading__eyebrow {
+    font-family: var(--nr-font-family-mono);
+    font-size: var(--nr-font-size-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--nr-color-text-muted);
+  }
+
+  .nr-section-heading__title {
+    margin: 0;
+    font-family: var(--nr-font-family-display);
+    font-size: var(--nr-font-size-2xl);
+    font-weight: var(--nr-font-weight-display);
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: var(--nr-color-text);
+  }
+
+  .nr-section-heading__title em {
+    font-style: normal;
+    color: var(--nr-color-accent-primary);
+  }
+}

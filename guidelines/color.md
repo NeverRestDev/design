@@ -35,6 +35,7 @@ Use these names in design and code. They map to the core palette, so changes hap
 | `color.surface` | `color.night.800` | `#10121f` | Cards, panels, inputs |
 | `color.text` | `color.ink` | `#f4f3f8` | Default text |
 | `color.text-muted` | `color.mist` | `#a0a0b4` | Secondary text, hints |
+| `color.on-accent` | `color.night.900` | `#080a13` | Text on accent fills (buttons, badges) |
 | `color.border` | `color.line` | `rgba(179, 180, 219, 0.16)` | Default border |
 | `color.accent.primary` | `color.violet` | `#b5a1fc` | Primary actions, focus |
 | `color.accent.secondary` | `color.cyan` | `#64e7ee` | Secondary accents, links |

@@ -1,0 +1,34 @@
+@layer nr {
+  .nr-badge {
+    --_badge-color: var(--nr-color-text-muted);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--nr-space-1);
+    padding: var(--nr-space-1) var(--nr-space-2);
+    border: 1px solid color-mix(in srgb, var(--_badge-color) 45%, transparent);
+    background: color-mix(in srgb, var(--_badge-color) 12%, transparent);
+    color: var(--_badge-color);
+    font-family: var(--nr-font-family-mono);
+    font-size: var(--nr-font-size-xs);
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .nr-badge--violet {
+    --_badge-color: var(--nr-color-accent-primary);
+  }
+
+  .nr-badge--cyan {
+    --_badge-color: var(--nr-color-accent-secondary);
+  }
+
+  .nr-badge--orange {
+    --_badge-color: var(--nr-color-accent-highlight);
+  }
+
+  .nr-badge--neutral {
+    --_badge-color: var(--nr-color-text-muted);
+  }
+}
