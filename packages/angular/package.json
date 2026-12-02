@@ -1,0 +1,43 @@
+{
+  "name": "@neverrest/angular",
+  "version": "0.0.0",
+  "description": "NeverRest Angular components wrapping @neverrest/css",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NeverRestDev/neverrest-design.git",
+    "directory": "packages/angular"
+  },
+  "publishConfig": {
+    "access": "public",
+    "directory": "dist"
+  },
+  "sideEffects": false,
+  "peerDependencies": {
+    "@angular/common": ">=21.0.0 <23.0.0",
+    "@angular/core": ">=21.0.0 <23.0.0",
+    "@neverrest/css": "workspace:^"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "scripts": {
+    "build": "ng build",
+    "test": "node --test \"test/*.test.mjs\" && ng test --watch=false"
+  },
+  "devDependencies": {
+    "@angular/build": "~21.2.31",
+    "@angular/cli": "~21.2.31",
+    "@angular/common": "~21.2.26",
+    "@angular/compiler": "~21.2.26",
+    "@angular/compiler-cli": "~21.2.26",
+    "@angular/core": "~21.2.26",
+    "@angular/platform-browser": "~21.2.26",
+    "@neverrest/css": "workspace:^",
+    "jsdom": "^28.1.0",
+    "ng-packagr": "~21.2.7",
+    "rxjs": "~7.8.2",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
