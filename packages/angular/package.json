@@ -5,7 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/NeverRestDev/neverrest-design.git",
+    "url": "git+https://github.com/NeverRestDev/design.git",
     "directory": "packages/angular"
   },
   "publishConfig": {
