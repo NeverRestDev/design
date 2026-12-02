@@ -36,3 +36,19 @@ test('--check exits 1 on a stale file and 0 on a synced one', async () => {
   await run('node', [script, '--dir', fixture('synced')]);
   await assert.doesNotReject(run('node', [script, '--check', '--dir', fixture('synced')]));
 });
+
+test('findLiterals flags hex and rem values outside token blocks only', async () => {
+  const { findLiterals } = await import('../token-blocks.mjs');
+  const text = 'Cosmo #ff7757, size 2.5rem, #WeNeverRest, ./voice.md#cosmos-voice\n<!-- tokens:discord.roles -->\n| cosmo | `#e3502b` |\n<!-- /tokens -->\n';
+  assert.deepEqual(findLiterals(text), ['#ff7757', '2.5rem']);
+});
+
+test('sync and --check fail on hand-written values', async () => {
+  await assert.rejects(run('node', [script, '--check', '--dir', fixture('literal')]), (error) => error.code === 1 && /#ff7757/.test(error.stderr));
+  await assert.rejects(run('node', [script, '--dir', fixture('literal')]), (error) => error.code === 1);
+});
+
+test('typography.scale block lists the size tokens', async () => {
+  const tokens = await loadTokens();
+  assert.match(renderBlock('typography.scale', tokens), /\| 2xl \| `2\.5rem` \|/);
+});

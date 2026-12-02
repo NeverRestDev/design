@@ -26,7 +26,7 @@ Roles have their own palette so they stay distinguishable in member lists.
 <!-- /tokens -->
 
 :::caution[Open decision]
-The role palette is separate from the core palette, and Cosmo's role (`#e3502b`) differs from brand orange (`#ff7757`). Align or keep separate? See [Open decisions](./open-decisions.md).
+The role palette is separate from the core palette, and Cosmo's role (`discord.role.cosmo`) differs from brand orange (`color.orange`). Align or keep separate? See [Open decisions](./open-decisions.md).
 :::
 
 ## Cosmo (bot)

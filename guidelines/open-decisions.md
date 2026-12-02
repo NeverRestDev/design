@@ -10,10 +10,10 @@ The v0 brand was extracted from what existed in December 2026. These conflicts a
 
 | # | Topic | Today | Question |
 |---|---|---|---|
-| 1 | Cosmo orange | Website `#ff7757`, Discord role `#e3502b` | One Cosmo orange — which? |
+| 1 | Cosmo orange | Website `color.orange`, Discord role `discord.role.cosmo` | One Cosmo orange — which? |
 | 2 | Discord role palette | Separate, saturated palette | Align with the core palette, or keep separate and document why? |
 | 3 | Vector logo / wordmark | Pixel PNG only | Commission or draw an SVG logo + wordmark? Pixel-faithful or simplified? |
 | 4 | Language | Website English, webapp de-CH + en-US | English-only public face, or bilingual? |
-| 5 | Lime `#c3d998` | Used once on the website | Promote to palette or drop? |
+| 5 | Lime `color.lime` | Used once on the website | Promote to palette or drop? |
 
 To propose a decision, open a pull request that edits the guideline and tokens, and removes the row here.

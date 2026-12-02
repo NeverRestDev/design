@@ -24,7 +24,19 @@ Three families, each with one job. All are free (SIL Open Font License) and ship
 
 ## Scale
 
-`xs 0.75rem · sm 0.875rem · md 1rem · lg 1.25rem · xl 1.75rem · 2xl 2.5rem · 3xl 4rem`. Body text is `md`; HUD labels `xs`–`sm`; headlines `2xl`–`3xl` (fluid on the website).
+<!-- tokens:typography.scale -->
+| Size | Value | Token |
+| --- | --- | --- |
+| xs | `0.75rem` | `font.size.xs` |
+| sm | `0.875rem` | `font.size.sm` |
+| md | `1rem` | `font.size.md` |
+| lg | `1.25rem` | `font.size.lg` |
+| xl | `1.75rem` | `font.size.xl` |
+| 2xl | `2.5rem` | `font.size.2xl` |
+| 3xl | `4rem` | `font.size.3xl` |
+<!-- /tokens -->
+
+Body text is `md`; HUD labels `xs`–`sm`; headlines `2xl`–`3xl` (fluid on the website).
 
 ## Don't
 
