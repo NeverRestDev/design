@@ -1,0 +1,12 @@
+@layer nr {
+  .nr-eyebrow {
+    display: inline-block;
+    font-family: var(--nr-font-family-mono);
+    font-size: var(--nr-font-size-xs);
+    font-weight: var(--nr-font-weight-regular);
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--nr-color-accent-secondary);
+  }
+}

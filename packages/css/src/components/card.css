@@ -1,0 +1,10 @@
+@layer nr {
+  .nr-card {
+    display: block;
+    padding: var(--nr-space-6);
+    background: var(--nr-color-surface);
+    border: 1px solid var(--nr-color-border);
+    border-radius: var(--nr-radius-none);
+    color: var(--nr-color-text);
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@neverrest/css",
+  "version": "0.0.0",
+  "description": "NeverRest framework-free CSS components",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NeverRestDev/neverrest-design.git",
+    "directory": "packages/css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "style": "./dist/neverrest.css",
+  "exports": {
+    ".": {
+      "style": "./dist/neverrest.css",
+      "default": "./dist/neverrest.css"
+    },
+    "./neverrest.css": "./dist/neverrest.css",
+    "./base/*": "./src/base/*",
+    "./components/*": "./src/components/*",
+    "./index.css": "./src/index.css"
+  },
+  "dependencies": {
+    "@neverrest/tokens": "workspace:^"
+  },
+  "peerDependencies": {
+    "@neverrest/assets": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@neverrest/assets": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "lightningcss": "^1.33.0",
+    "postcss": "^8.5.34"
+  }
+}

@@ -1,0 +1,53 @@
+@layer nr {
+  .nr-field {
+    display: grid;
+    gap: var(--nr-space-2);
+  }
+
+  .nr-field__label {
+    font-family: var(--nr-font-family-mono);
+    font-size: var(--nr-font-size-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--nr-color-text-muted);
+  }
+
+  .nr-field__hint {
+    font-size: var(--nr-font-size-sm);
+    color: var(--nr-color-text-muted);
+  }
+
+  .nr-field__error {
+    font-size: var(--nr-font-size-sm);
+    color: var(--nr-color-accent-highlight);
+  }
+
+  .nr-input {
+    width: 100%;
+    min-height: 3rem;
+    padding: var(--nr-space-3) var(--nr-space-4);
+    background: var(--nr-color-surface);
+    border: 1px solid var(--nr-color-border);
+    border-radius: var(--nr-radius-none);
+    color: var(--nr-color-text);
+    transition: border-color var(--nr-motion-duration-fast) var(--nr-motion-easing-drift);
+  }
+
+  .nr-input::placeholder {
+    color: var(--nr-color-text-muted);
+  }
+
+  .nr-input:hover {
+    border-color: color-mix(in srgb, var(--nr-color-accent-primary) 50%, var(--nr-color-border));
+  }
+
+  .nr-input:focus-visible {
+    outline: none;
+    border-color: var(--nr-color-accent-primary);
+    box-shadow: 0 0 0 1px var(--nr-color-accent-primary);
+  }
+
+  .nr-input[aria-invalid="true"] {
+    border-color: var(--nr-color-accent-highlight);
+  }
+}

@@ -16,6 +16,7 @@
     "surface": { "$value": "{color.night.800}", "$description": "Cards, panels, inputs", "$extensions": { "nr": { "tier": "semantic" } } },
     "text": { "$value": "{color.ink}", "$description": "Default text", "$extensions": { "nr": { "tier": "semantic" } } },
     "text-muted": { "$value": "{color.mist}", "$description": "Secondary text, hints", "$extensions": { "nr": { "tier": "semantic" } } },
+    "on-accent": { "$value": "{color.night.900}", "$description": "Text on accent fills (buttons, badges)", "$extensions": { "nr": { "tier": "semantic" } } },
     "border": { "$value": "{color.line}", "$description": "Default border", "$extensions": { "nr": { "tier": "semantic" } } },
     "accent": {
       "primary": { "$value": "{color.violet}", "$description": "Primary actions, focus", "$extensions": { "nr": { "tier": "semantic" } } },

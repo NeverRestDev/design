@@ -1,0 +1,65 @@
+@layer nr {
+  .nr-button {
+    --_button-notch: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--nr-space-3);
+    min-height: 3rem;
+    padding: var(--nr-space-3) var(--nr-space-6);
+    border: 1px solid transparent;
+    border-radius: var(--nr-radius-none);
+    font-family: var(--nr-font-family-body);
+    font-size: var(--nr-font-size-sm);
+    font-weight: var(--nr-font-weight-bold);
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - var(--_button-notch)) 0, 100% var(--_button-notch), 100% 100%, var(--_button-notch) 100%, 0 calc(100% - var(--_button-notch)));
+    transition:
+      transform var(--nr-motion-duration-fast) var(--nr-motion-easing-drift),
+      background-color var(--nr-motion-duration-fast) var(--nr-motion-easing-drift),
+      box-shadow var(--nr-motion-duration-fast) var(--nr-motion-easing-drift);
+  }
+
+  .nr-button:hover:not(:disabled, [aria-disabled="true"]) {
+    transform: translateY(-2px);
+  }
+
+  .nr-button:disabled,
+  .nr-button[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .nr-button--primary {
+    background: var(--nr-color-accent-primary);
+    color: var(--nr-color-on-accent);
+  }
+
+  .nr-button--primary:hover:not(:disabled, [aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--nr-color-accent-primary), white 20%);
+    box-shadow: 0 0 45px color-mix(in srgb, var(--nr-color-accent-primary) 35%, transparent);
+  }
+
+  .nr-button--secondary {
+    background: var(--nr-color-surface);
+    border-color: var(--nr-color-accent-primary);
+    color: var(--nr-color-text);
+    clip-path: none;
+  }
+
+  .nr-button--secondary:hover:not(:disabled, [aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--nr-color-accent-primary) 12%, var(--nr-color-surface));
+  }
+
+  .nr-button--ghost {
+    background: transparent;
+    color: var(--nr-color-text);
+    clip-path: none;
+  }
+
+  .nr-button--ghost:hover:not(:disabled, [aria-disabled="true"]) {
+    color: var(--nr-color-accent-secondary);
+  }
+}
