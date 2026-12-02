@@ -14,16 +14,16 @@ const sprites = async () =>
   (await Promise.all(SPRITE_GROUPS.map(async (group) =>
     (await readdir(join(root, 'src', group))).filter((f) => f.endsWith('.png')).map((f) => [group, f.replace('.png', '')])))).flat();
 
-const palette = async (input) => {
-  const { data } = await sharp(input).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const colors = new Set();
-  for (let i = 0; i < data.length; i += 4) if (data[i + 3] > 0) colors.add(data.readUInt32BE(i));
-  return colors;
+const sizesFor = async (group, name) => {
+  const { width, height } = await sharp(join(root, 'src', group, `${name}.png`)).metadata();
+  return SIZES.filter((size) => size <= Math.max(width, height));
 };
 
-test('every sprite has all sizes in png and webp', async () => {
+test('every sprite has each size up to its source size in png and webp', async () => {
   for (const [group, name] of await sprites()) {
-    for (const size of SIZES) {
+    const sizes = await sizesFor(group, name);
+    assert.ok(sizes.length > 0, `${group}/${name} has sizes`);
+    for (const size of sizes) {
       for (const format of ['png', 'webp']) {
         assert.ok(await exists(`dist/${group}/${name}-${size}.${format}`), `${group}/${name}-${size}.${format}`);
       }
@@ -31,13 +31,25 @@ test('every sprite has all sizes in png and webp', async () => {
   }
 });
 
-test('upscaling cosmo introduces no new colors (nearest-neighbour)', async () => {
-  const source = await palette(join(root, 'src/mascots/cosmo.png'));
-  for (const format of ['png', 'webp']) {
-    const scaled = await palette(join(root, `dist/mascots/cosmo-1024.${format}`));
-    const foreign = [...scaled].filter((c) => !source.has(c));
-    assert.equal(foreign.length, 0, `${format}: ${foreign.length} new colors`);
+test('never upscales: no output is larger than its source', async () => {
+  for (const [group, name] of await sprites()) {
+    const { width, height } = await sharp(join(root, 'src', group, `${name}.png`)).metadata();
+    for (const size of SIZES.filter((s) => s > Math.max(width, height))) {
+      assert.ok(!(await exists(`dist/${group}/${name}-${size}.png`)), `${group}/${name}-${size}.png should not exist`);
+    }
   }
+});
+
+const MAX_MEAN_DIFF = 2;
+const rawPixels = (input) => sharp(input).ensureAlpha().raw().toBuffer();
+
+test('downscaling filters like an area/lanczos resample, not nearest-neighbour speckle', async () => {
+  const output = await rawPixels(join(root, 'dist/planets/earth-64.png'));
+  const reference = await rawPixels(await sharp(join(root, 'src/planets/earth.png')).resize(64, 64, { fit: 'inside' }).png().toBuffer());
+  let diff = 0;
+  for (let i = 0; i < output.length; i++) diff += Math.abs(output[i] - reference[i]);
+  const mean = diff / output.length;
+  assert.ok(mean < MAX_MEAN_DIFF, `mean channel difference ${mean.toFixed(2)} vs filtered reference`);
 });
 
 test('favicon set exists', async () => {

@@ -15,5 +15,6 @@ The v0 brand was extracted from what existed in December 2026. These conflicts a
 | 3 | Vector logo / wordmark | Pixel PNG only | Commission or draw an SVG logo + wordmark? Pixel-faithful or simplified? |
 | 4 | Language | Website English, webapp de-CH + en-US | English-only public face, or bilingual? |
 | 5 | Lime `color.lime` | Used once on the website | Promote to palette or drop? |
+| 6 | Native pixel art | Sprites exist only as smoothed renders (e.g. planets 300 px) | Recreate on a true pixel grid so they scale crisply to any size? |
 
 To propose a decision, open a pull request that edits the guideline and tokens, and removes the row here.
