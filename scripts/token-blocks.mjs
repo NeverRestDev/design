@@ -7,6 +7,10 @@ import { GUIDELINES_DIR } from './lib/guidelines.mjs';
 
 const BLOCK = /(<!-- tokens:([\w.-]+) -->\n)[\s\S]*?(<!-- \/tokens -->)/g;
 
+const LITERAL = /#[0-9a-f]{6}\b|#[0-9a-f]{3}\b|rgba?\([^)]*\)|\b\d*\.?\d+rem\b/gi;
+
+export const findLiterals = (text) => text.replace(BLOCK, '').match(LITERAL) ?? [];
+
 const table = (headers, rows) =>
   [`| ${headers.join(' | ')} |`, `| ${headers.map(() => '---').join(' | ')} |`, ...rows.map((r) => `| ${r.join(' | ')} |`)].join('\n');
 
@@ -30,6 +34,11 @@ const BLOCKS = {
       ['Role', 'Family', 'Full stack', 'Use'],
       select(tokens, (path) => path.startsWith('font.family.')).map(([path, t]) => [path.split('.').at(-1), t.raw[0], code(t.value), t.description ?? '']),
     ),
+  'typography.scale': (tokens) =>
+    table(
+      ['Size', 'Value', 'Token'],
+      select(tokens, (path) => path.startsWith('font.size.')).map(([path, t]) => [path.split('.').at(-1), code(t.value), code(path)]),
+    ),
   'discord.roles': (tokens) =>
     table(
       ['Role', 'Color', 'Note'],
@@ -52,13 +61,20 @@ async function main() {
   const dir = values.dir ?? GUIDELINES_DIR;
   const tokens = await loadTokens();
   const stale = [];
+  const literals = [];
   for (const file of (await readdir(dir)).filter((f) => f.endsWith('.md'))) {
     const path = join(dir, file);
     const text = await readFile(path, 'utf8');
+    const found = findLiterals(text);
+    if (found.length) literals.push(`${file}: ${found.join(', ')}`);
     const synced = syncText(text, tokens);
     if (synced === text) continue;
     if (values.check) stale.push(file);
     else await writeFile(path, synced);
+  }
+  if (literals.length) {
+    console.error(`Hand-written values in guidelines (use a token block or a token name):\n${literals.join('\n')}`);
+    process.exit(1);
   }
   if (stale.length) {
     console.error(`Stale token blocks (run pnpm sync): ${stale.join(', ')}`);
