@@ -1,0 +1,26 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": { "$value": ["Barlow Condensed", "Impact", "sans-serif"], "$description": "Headlines, uppercase", "$extensions": { "nr": { "tier": "semantic" } } },
+      "body": { "$value": ["Space Grotesk", "Arial", "sans-serif"], "$description": "Body text and UI", "$extensions": { "nr": { "tier": "semantic" } } },
+      "mono": { "$value": ["Space Mono", "ui-monospace", "monospace"], "$description": "HUD labels, eyebrows, data", "$extensions": { "nr": { "tier": "semantic" } } }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400, "$extensions": { "nr": { "tier": "semantic" } } },
+      "bold": { "$value": 700, "$extensions": { "nr": { "tier": "semantic" } } },
+      "display": { "$value": 800, "$extensions": { "nr": { "tier": "semantic" } } }
+    },
+    "size": {
+      "$type": "dimension",
+      "xs": { "$value": "0.75rem", "$extensions": { "nr": { "tier": "semantic" } } },
+      "sm": { "$value": "0.875rem", "$extensions": { "nr": { "tier": "semantic" } } },
+      "md": { "$value": "1rem", "$extensions": { "nr": { "tier": "semantic" } } },
+      "lg": { "$value": "1.25rem", "$extensions": { "nr": { "tier": "semantic" } } },
+      "xl": { "$value": "1.75rem", "$extensions": { "nr": { "tier": "semantic" } } },
+      "2xl": { "$value": "2.5rem", "$extensions": { "nr": { "tier": "semantic" } } },
+      "3xl": { "$value": "4rem", "$extensions": { "nr": { "tier": "semantic" } } }
+    }
+  }
+}

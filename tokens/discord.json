@@ -1,0 +1,15 @@
+{
+  "discord": {
+    "role": {
+      "$type": "color",
+      "admin": { "$value": "#ff0076", "$extensions": { "nr": { "tier": "semantic" } } },
+      "moderator": { "$value": "#ff00d8", "$extensions": { "nr": { "tier": "semantic" } } },
+      "supporter": { "$value": "#a54aff", "$extensions": { "nr": { "tier": "semantic" } } },
+      "developer": { "$value": "#2a74ff", "$extensions": { "nr": { "tier": "semantic" } } },
+      "birthday": { "$value": "#f7c249", "$extensions": { "nr": { "tier": "semantic" } } },
+      "booster": { "$value": "#01f37a", "$extensions": { "nr": { "tier": "semantic" } } },
+      "lol": { "$value": "#c4a15b", "$description": "League of Legends team", "$extensions": { "nr": { "tier": "semantic" } } },
+      "cosmo": { "$value": "#e3502b", "$description": "Open decision: differs from color.orange", "$extensions": { "nr": { "tier": "semantic" } } }
+    }
+  }
+}
