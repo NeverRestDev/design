@@ -1,0 +1,20 @@
+{
+  "name": "neverrest",
+  "owner": {
+    "name": "NeverRest"
+  },
+  "metadata": {
+    "description": "NeverRest brand and design system for agents"
+  },
+  "plugins": [
+    {
+      "name": "neverrest-brand",
+      "source": "./",
+      "description": "NeverRest brand guidelines, tokens and components — loaded on demand, one topic at a time.",
+      "author": {
+        "name": "NeverRest",
+        "url": "https://never-rest.ch"
+      }
+    }
+  ]
+}

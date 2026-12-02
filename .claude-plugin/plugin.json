@@ -1,0 +1,13 @@
+{
+  "name": "neverrest-brand",
+  "description": "NeverRest brand guidelines, tokens and components — loaded on demand, one topic at a time.",
+  "version": "0.1.0",
+  "homepage": "https://brand.never-rest.ch",
+  "repository": "https://github.com/NeverRestDev/neverrest-design",
+  "license": "MIT",
+  "author": {
+    "name": "NeverRest",
+    "url": "https://never-rest.ch"
+  },
+  "icon": ".claude-plugin/icon.png"
+}
