@@ -1,0 +1,34 @@
+{
+  "name": "@neverrest/assets",
+  "version": "0.0.0",
+  "description": "NeverRest logo, mascots, planets, backgrounds and fonts",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NeverRestDev/neverrest-design.git",
+    "directory": "packages/assets"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "src/fonts",
+    "fonts.css"
+  ],
+  "exports": {
+    "./fonts.css": "./fonts.css",
+    "./manifest.json": "./dist/manifest.json",
+    "./fonts/*": "./src/fonts/*",
+    "./*": "./dist/*"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6"
+  }
+}
