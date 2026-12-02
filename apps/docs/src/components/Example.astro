@@ -1,0 +1,16 @@
+---
+import { Code, Tabs, TabItem } from '@astrojs/starlight/components';
+
+interface Props {
+  html: string;
+  angular?: string;
+}
+
+const { html, angular } = Astro.props;
+---
+
+<div class="not-content nr-example" set:html={html} />
+<Tabs>
+  <TabItem label="HTML / CSS"><Code code={html} lang="html" /></TabItem>
+  {angular && <TabItem label="Angular"><Code code={angular} lang="html" /></TabItem>}
+</Tabs>

@@ -1,0 +1,48 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import manifest from '@neverrest/assets/manifest.json';
+
+const BASE = '/brand-assets';
+const PREVIEW_SIZE = 256;
+const GROUP_TITLES: Record<string, string> = {
+  logo: 'Logo',
+  mascots: 'Mascots',
+  planets: 'Planets',
+  backgrounds: 'Backgrounds',
+  favicon: 'Favicons',
+};
+type Entry = (typeof manifest)[number];
+const groups = Object.keys(GROUP_TITLES).map((group) => [group, manifest.filter((e: Entry) => e.group === group)] as const);
+const formats = (entry: Entry) =>
+  [...new Set(entry.files.map((f) => f.format))].map((format) => [format, entry.files.filter((f) => f.format === format)] as const);
+const preview = (entry: Entry) =>
+  (entry.files.find((f) => f.format === 'png' && f.size === PREVIEW_SIZE) ?? entry.files[0]).path;
+---
+
+<StarlightPage frontmatter={{ title: 'Downloads', description: 'Logo, mascots, planets, backgrounds and fonts.' }}>
+  <p>
+    <a class="not-content nr-button nr-button--primary" href={`${BASE}/neverrest-brand-kit.zip`} download>Download brand kit (.zip)</a>
+  </p>
+  <p>Pixel art: scale only by whole multiples with nearest-neighbour. See <a href="/logo-and-mascots/">Logo and mascots</a>.</p>
+  {groups.map(([group, entries]) => (
+    <>
+      <h2>{GROUP_TITLES[group]}</h2>
+      <div class="not-content nr-pixel-grid">
+        {entries.map((entry: Entry) => (
+          <div class="nr-card">
+            <img src={`${BASE}/${preview(entry)}`} alt={entry.name} loading="lazy" />
+            <p class="nr-eyebrow">{entry.name}</p>
+            {formats(entry).map(([format, files]) => (
+              <p class="nr-download-row">
+                <span class="nr-badge nr-badge--neutral">{format}</span>
+                {files.map((file) => <a href={`${BASE}/${file.path}`} download>{file.size}</a>)}
+              </p>
+            ))}
+          </div>
+        ))}
+      </div>
+    </>
+  ))}
+  <h2>Fonts</h2>
+  <p>Barlow Condensed, Space Grotesk and Space Mono — SIL Open Font License, included in the brand kit and <code>@neverrest/assets</code>.</p>
+</StarlightPage>
