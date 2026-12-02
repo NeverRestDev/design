@@ -1,0 +1,8 @@
+{
+  "space": {
+    "$type": "dimension",
+    "1": { "$value": "0.25rem", "$extensions": { "nr": { "tier": "semantic" } } }, "2": { "$value": "0.5rem", "$extensions": { "nr": { "tier": "semantic" } } }, "3": { "$value": "0.75rem", "$extensions": { "nr": { "tier": "semantic" } } },
+    "4": { "$value": "1rem", "$extensions": { "nr": { "tier": "semantic" } } }, "6": { "$value": "1.5rem", "$extensions": { "nr": { "tier": "semantic" } } }, "8": { "$value": "2rem", "$extensions": { "nr": { "tier": "semantic" } } },
+    "12": { "$value": "3rem", "$extensions": { "nr": { "tier": "semantic" } } }, "16": { "$value": "4rem", "$extensions": { "nr": { "tier": "semantic" } } }, "24": { "$value": "6rem", "$extensions": { "nr": { "tier": "semantic" } } }
+  }
+}

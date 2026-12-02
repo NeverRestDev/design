@@ -1,0 +1,26 @@
+{
+  "color": {
+    "$type": "color",
+    "night": {
+      "900": { "$value": "#080a13", "$description": "Deep space background", "$extensions": { "nr": { "tier": "primitive" } } },
+      "800": { "$value": "#10121f", "$description": "Raised space surface", "$extensions": { "nr": { "tier": "primitive" } } }
+    },
+    "ink": { "$value": "#f4f3f8", "$description": "Starlight text", "$extensions": { "nr": { "tier": "primitive" } } },
+    "mist": { "$value": "#a0a0b4", "$description": "Muted text", "$extensions": { "nr": { "tier": "primitive" } } },
+    "violet": { "$value": "#b5a1fc", "$description": "Brand violet (astronaut suit)", "$extensions": { "nr": { "tier": "primitive" } } },
+    "cyan": { "$value": "#64e7ee", "$description": "Brand cyan (helmet visor)", "$extensions": { "nr": { "tier": "primitive" } } },
+    "orange": { "$value": "#ff7757", "$description": "Brand orange (Cosmo)", "$extensions": { "nr": { "tier": "primitive" } } },
+    "lime": { "$value": "#c3d998", "$description": "Open decision: used once on the website, not core", "$extensions": { "nr": { "tier": "primitive" } } },
+    "line": { "$value": "rgba(179, 180, 219, 0.16)", "$description": "Hairline borders", "$extensions": { "nr": { "tier": "primitive" } } },
+    "bg": { "$value": "{color.night.900}", "$description": "Page background", "$extensions": { "nr": { "tier": "semantic" } } },
+    "surface": { "$value": "{color.night.800}", "$description": "Cards, panels, inputs", "$extensions": { "nr": { "tier": "semantic" } } },
+    "text": { "$value": "{color.ink}", "$description": "Default text", "$extensions": { "nr": { "tier": "semantic" } } },
+    "text-muted": { "$value": "{color.mist}", "$description": "Secondary text, hints", "$extensions": { "nr": { "tier": "semantic" } } },
+    "border": { "$value": "{color.line}", "$description": "Default border", "$extensions": { "nr": { "tier": "semantic" } } },
+    "accent": {
+      "primary": { "$value": "{color.violet}", "$description": "Primary actions, focus", "$extensions": { "nr": { "tier": "semantic" } } },
+      "secondary": { "$value": "{color.cyan}", "$description": "Secondary accents, links", "$extensions": { "nr": { "tier": "semantic" } } },
+      "highlight": { "$value": "{color.orange}", "$description": "Highlights, errors, Cosmo", "$extensions": { "nr": { "tier": "semantic" } } }
+    }
+  }
+}

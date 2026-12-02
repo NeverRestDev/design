@@ -1,0 +1,14 @@
+{
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "fast": { "$value": "220ms", "$extensions": { "nr": { "tier": "semantic" } } },
+      "base": { "$value": "300ms", "$extensions": { "nr": { "tier": "semantic" } } },
+      "slow": { "$value": "700ms", "$extensions": { "nr": { "tier": "semantic" } } }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "drift": { "$value": [0.2, 0.7, 0.25, 1], "$description": "Floaty ease-out used across the site", "$extensions": { "nr": { "tier": "semantic" } } }
+    }
+  }
+}

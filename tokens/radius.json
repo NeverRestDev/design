@@ -1,0 +1,8 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "0", "$description": "Default: the brand is sharp-edged", "$extensions": { "nr": { "tier": "semantic" } } },
+    "sm": { "$value": "2px", "$extensions": { "nr": { "tier": "semantic" } } },
+    "round": { "$value": "9999px", "$description": "Pills, avatars, planets", "$extensions": { "nr": { "tier": "semantic" } } }
+  }
+}
