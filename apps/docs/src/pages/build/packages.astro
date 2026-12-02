@@ -10,8 +10,12 @@ pnpm add @neverrest/angular   # Angular apps
 pnpm add @neverrest/tokens    # tokens only (CSS vars, Tailwind, TS)`} />
   <Code lang="css" title="styles.css" code={`@import '@neverrest/assets/fonts.css';
 @import '@neverrest/css';
-/* Tailwind v4 apps: */
-@import '@neverrest/tokens/tailwind.css';`} />
+`} />
+  <Code lang="css" title="styles.css (Tailwind v4)" code={`@layer theme, base, nr, components, utilities;
+@import 'tailwindcss';
+@import '@neverrest/tokens/tailwind.css';
+@import '@neverrest/assets/fonts.css';
+@import '@neverrest/css';`} />
   <h2>Agents</h2>
   <p>Claude Code: install the <code>neverrest-brand</code> skill. It loads a small index and opens only the guideline a task needs.</p>
   <Code lang="sh" code={`/plugin marketplace add NeverRestDev/neverrest-design

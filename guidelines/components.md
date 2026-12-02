@@ -22,7 +22,19 @@ Global styles for any app:
 @import '@neverrest/css';
 ```
 
-Tailwind v4 apps add `@import '@neverrest/tokens/tailwind.css';` to get `bg-nr-surface`, `text-nr-violet`, `font-nr-display` and friends.
+### With Tailwind v4
+
+Declare the layer order first, so Tailwind's preflight can't wipe NeverRest components and utilities can still override them:
+
+```css
+@layer theme, base, nr, components, utilities;
+@import 'tailwindcss';
+@import '@neverrest/tokens/tailwind.css';
+@import '@neverrest/assets/fonts.css';
+@import '@neverrest/css';
+```
+
+You get utilities like `bg-nr-surface`, `text-nr-violet` and `font-nr-display`, and `class="nr-button px-2"` works as expected.
 
 ## Components (v0)
 
