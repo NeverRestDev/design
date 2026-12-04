@@ -29,7 +29,7 @@ description: Use for anything NeverRest-branded — UI, CSS or Angular component
 |---|---|
 ${rows.join('\n')}
 
-- Token values (JSON): \`../../tokens/\` — packages \`@neverrest/tokens\`, \`@neverrest/css\`, \`@neverrest/angular\`, \`@neverrest/assets\`.
+- Token values (JSON): \`../../tokens/\` — packages \`@neverrestdev/tokens\`, \`@neverrestdev/css\`, \`@neverrestdev/angular\`, \`@neverrestdev/assets\`.
 - Without this repo: ${SITE}/llms.txt and ${SITE}/guidelines/<name>.md
 `;
 }
@@ -41,7 +41,7 @@ async function main() {
   const current = await readFile(out, 'utf8').catch(() => null);
   if (current === expected) return;
   if (values.check) {
-    console.error(`${out} is stale (run pnpm sync)`);
+    console.error(`${out} is stale (run mise run gen)`);
     process.exit(1);
   }
   await mkdir(dirname(out), { recursive: true });

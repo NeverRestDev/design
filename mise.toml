@@ -1,0 +1,37 @@
+[tools]
+node = "22.23.5"
+pnpm = "10.34.9"
+
+[env]
+ASTRO_TELEMETRY_DISABLED = "1"
+NG_CLI_ANALYTICS = "false"
+
+[tasks.restore]
+description = "Install dependencies"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.build]
+description = "Build all packages and the guide site"
+depends = ["restore"]
+run = "pnpm build"
+
+[tasks.setup]
+description = "Prepare a fresh checkout for development"
+depends = ["build"]
+
+[tasks.dev]
+description = "Run the guide site with hot reload (http://localhost:4321)"
+run = "pnpm --filter docs dev"
+
+[tasks.test]
+description = "Build, then run all tests"
+depends = ["build"]
+run = "pnpm test"
+
+[tasks.lint]
+description = "Check token blocks and the generated skill index are current"
+run = "pnpm check"
+
+[tasks.gen]
+description = "Fill token blocks in guidelines and regenerate the skill index"
+run = "pnpm sync"

@@ -77,7 +77,7 @@ async function main() {
     process.exit(1);
   }
   if (stale.length) {
-    console.error(`Stale token blocks (run pnpm sync): ${stale.join(', ')}`);
+    console.error(`Stale token blocks (run mise run gen): ${stale.join(', ')}`);
     process.exit(1);
   }
 }
