@@ -1,5 +1,5 @@
 {
-  "name": "@neverrest/css",
+  "name": "@neverrestdev/css",
   "version": "0.0.0",
   "description": "NeverRest framework-free CSS components",
   "license": "MIT",
@@ -10,7 +10,8 @@
     "directory": "packages/css"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
   },
   "files": [
     "dist",
@@ -28,13 +29,13 @@
     "./index.css": "./src/index.css"
   },
   "dependencies": {
-    "@neverrest/tokens": "workspace:^"
+    "@neverrestdev/tokens": "workspace:^"
   },
   "peerDependencies": {
-    "@neverrest/assets": "workspace:^"
+    "@neverrestdev/assets": "workspace:^"
   },
   "peerDependenciesMeta": {
-    "@neverrest/assets": {
+    "@neverrestdev/assets": {
       "optional": true
     }
   },

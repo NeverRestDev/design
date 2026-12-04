@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { ZipArchive } from 'archiver';
 
 const require = createRequire(import.meta.url);
-const ASSETS = dirname(require.resolve('@neverrest/assets/fonts.css'));
+const ASSETS = dirname(require.resolve('@neverrestdev/assets/fonts.css'));
 const OUT = fileURLToPath(new URL('../public/brand-assets', import.meta.url));
 const ZIP = 'neverrest-brand-kit.zip';
 const KIT_GROUPS = ['logo', 'mascots', 'planets', 'backgrounds'];

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, contentChild, Directive, DOCUMENT, effect, ElementRef, inject, input, signal } from '@angular/core';
-import { warnIfStylesMissing } from '@neverrest/angular/core';
+import { warnIfStylesMissing } from '@neverrestdev/angular/core';
 
 
 let nextId = 0;

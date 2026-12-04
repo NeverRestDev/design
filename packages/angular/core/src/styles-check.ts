@@ -2,8 +2,8 @@ import { isDevMode } from '@angular/core';
 
 const PROBE_PROPERTY = '--nr-color-bg';
 const MESSAGE =
-  '[@neverrest/angular] NeverRest styles are missing, components will render unstyled. ' +
-  "Add `@import '@neverrest/assets/fonts.css'; @import '@neverrest/css';` to your global styles.";
+  '[@neverrestdev/angular] NeverRest styles are missing, components will render unstyled. ' +
+  "Add `@import '@neverrestdev/assets/fonts.css'; @import '@neverrestdev/css';` to your global styles.";
 
 const checked = new WeakSet<Document>();
 

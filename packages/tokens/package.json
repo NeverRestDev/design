@@ -1,5 +1,5 @@
 {
-  "name": "@neverrest/tokens",
+  "name": "@neverrestdev/tokens",
   "version": "0.0.0",
   "description": "NeverRest design tokens as CSS variables, Tailwind theme and TypeScript constants",
   "license": "MIT",
@@ -10,7 +10,8 @@
     "directory": "packages/tokens"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
   },
   "files": [
     "dist"

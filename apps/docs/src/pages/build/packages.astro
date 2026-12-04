@@ -5,17 +5,19 @@ import { Code } from '@astrojs/starlight/components';
 
 <StarlightPage frontmatter={{ title: 'Packages and agents', description: 'Install the NeverRest packages and the agent skill.' }}>
   <h2>Packages</h2>
-  <Code lang="sh" code={`pnpm add @neverrest/css @neverrest/assets
-pnpm add @neverrest/angular   # Angular apps
-pnpm add @neverrest/tokens    # tokens only (CSS vars, Tailwind, TS)`} />
-  <Code lang="css" title="styles.css" code={`@import '@neverrest/assets/fonts.css';
-@import '@neverrest/css';
+  <p>The packages are on GitHub Packages. Point the scope there and authenticate with a GitHub token that has <code>read:packages</code>.</p>
+  <Code lang="text" title=".npmrc" code={`@neverrestdev:registry=https://npm.pkg.github.com`} />
+  <Code lang="sh" code={`pnpm add @neverrestdev/css @neverrestdev/assets
+pnpm add @neverrestdev/angular   # Angular apps
+pnpm add @neverrestdev/tokens    # tokens only (CSS vars, Tailwind, TS)`} />
+  <Code lang="css" title="styles.css" code={`@import '@neverrestdev/assets/fonts.css';
+@import '@neverrestdev/css';
 `} />
   <Code lang="css" title="styles.css (Tailwind v4)" code={`@layer theme, base, nr, components, utilities;
 @import 'tailwindcss';
-@import '@neverrest/tokens/tailwind.css';
-@import '@neverrest/assets/fonts.css';
-@import '@neverrest/css';`} />
+@import '@neverrestdev/tokens/tailwind.css';
+@import '@neverrestdev/assets/fonts.css';
+@import '@neverrestdev/css';`} />
   <h2>Agents</h2>
   <p>Claude Code: install the <code>neverrest-brand</code> skill. It loads a small index and opens only the guideline a task needs.</p>
   <Code lang="sh" code={`/plugin marketplace add NeverRestDev/design

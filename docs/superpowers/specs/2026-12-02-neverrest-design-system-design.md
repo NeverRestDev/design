@@ -28,7 +28,7 @@ Project 1 builds the system and seeds it with a "v0" brand extracted from what e
 
 - Agent context bloat: an agent that loads the whole guide (or stores brand content in its memory) to write one Discord message.
 - Two sources of truth: rules duplicated between Markdown, site, skill and code that drift apart.
-- Styling defined twice: Angular components carrying their own visual CSS separate from `@neverrest/css`.
+- Styling defined twice: Angular components carrying their own visual CSS separate from `@neverrestdev/css`.
 - A guide only developers can use.
 
 ## Constraints and existing state
@@ -49,7 +49,7 @@ Project 1 builds the system and seeds it with a "v0" brand extracted from what e
 - **B. Site as source, agents fetch from site.** Rejected: agents depend on network; rules harder to review.
 - **C. A + MCP brand server.** Rejected: service to run and maintain, unjustified at community scale.
 
-Site tech: Astro Starlight (owner approved) over an Angular docs app — Markdown-native, built-in llms.txt support, examples render `@neverrest/css` directly so they match the Angular components.
+Site tech: Astro Starlight (owner approved) over an Angular docs app — Markdown-native, built-in llms.txt support, examples render `@neverrestdev/css` directly so they match the Angular components.
 
 ## Design
 
@@ -60,10 +60,10 @@ neverrest-design/
 ├── guidelines/                 source of truth, one topic per file
 ├── tokens/                     design tokens, DTCG JSON
 ├── packages/
-│   ├── tokens/                 @neverrest/tokens  (build output only; source = /tokens)
-│   ├── css/                    @neverrest/css
-│   ├── angular/                @neverrest/angular
-│   └── assets/                 @neverrest/assets
+│   ├── tokens/                 @neverrestdev/tokens  (build output only; source = /tokens)
+│   ├── css/                    @neverrestdev/css
+│   ├── angular/                @neverrestdev/angular
+│   └── assets/                 @neverrestdev/assets
 ├── apps/docs/                  Starlight site
 ├── skills/neverrest-brand/     agent entry skill
 ├── .claude-plugin/             marketplace manifest exposing the skill
@@ -114,23 +114,23 @@ Dependency direction is strictly one-way: `tokens → css → angular`. `assets`
   - `tokens.ts` + `tokens.json` — typed constants
 - Dark is the only theme in v0 (the brand is dark-space). Light theme is out of scope.
 
-### @neverrest/css
+### @neverrestdev/css
 
-- Plain CSS, no preprocessor, no Tailwind dependency. Consumes `@neverrest/tokens/tokens.css`.
+- Plain CSS, no preprocessor, no Tailwind dependency. Consumes `@neverrestdev/tokens/tokens.css`.
 - Classes prefixed `nr-`, BEM-ish modifiers (`nr-button nr-button--primary`); all styles in `@layer nr` so app styles override cleanly.
-- Ships `fonts.css` with `@font-face` pointing to fonts from `@neverrest/assets`.
+- Ships `fonts.css` with `@font-face` pointing to fonts from `@neverrestdev/assets`.
 - Entry `index.css` imports base (reset, typography) + all components; each component also importable alone.
 - v0 components: `button`, `card`, `badge`, `input` (+ label/hint/error), `eyebrow` (Space Mono HUD label, e.g. `01 / COMMUNITY`), `section-heading`.
 
-### @neverrest/angular
+### @neverrestdev/angular
 
-- Angular 21 library built with ng-packagr; one secondary entry point per component (`@neverrest/angular/button`).
-- Components add behavior and a11y only and apply `@neverrest/css` classes; they ship **no** visual styles of their own. The CSS package is a peer dependency.
+- Angular 21 library built with ng-packagr; one secondary entry point per component (`@neverrestdev/angular/button`).
+- Components add behavior and a11y only and apply `@neverrestdev/css` classes; they ship **no** visual styles of their own. The CSS package is a peer dependency.
 - Conventions: standalone, signal inputs/outputs, OnPush, `inject()`, new control flow, zoneless-safe.
 - v0: `nrButton` (attribute directive on native `button`/`a`), `nr-card`, `nr-badge`, `nr-form-field` (wraps native input + label/hint/error), `nr-eyebrow`.
 - Minimal tests: one rendering test per component (exception to the owner's usual "no frontend tests", since this is a published library).
 
-### @neverrest/assets
+### @neverrestdev/assets
 
 - Copies the website's `assets/source/` PNGs and `assets/fonts/` (with OFL files) as the v0 asset set.
 - Generated outputs: optimized WebP + PNG at fixed sizes (64, 128, 256, 512, 1024) with nearest-neighbour scaling (pixel art must stay crisp), favicon set.
@@ -141,8 +141,8 @@ Dependency direction is strictly one-way: `tokens → css → angular`. `assets`
 
 - Content collection reads `../../guidelines` directly (no copy step, no duplicated files).
 - Sidebar ordered: Brand (index, voice, language), Visual (color, typography, logo & mascots, imagery), Channels (discord), Build (components, packages), Open decisions.
-- Token pages render swatches/type specimens from `@neverrest/tokens` JSON (not hand-written).
-- Component examples are plain HTML using `@neverrest/css`, with copyable snippets for CSS and Angular usage.
+- Token pages render swatches/type specimens from `@neverrestdev/tokens` JSON (not hand-written).
+- Component examples are plain HTML using `@neverrestdev/css`, with copyable snippets for CSS and Angular usage.
 - Downloads page: every asset with size variants and a "download brand kit" zip generated at build time.
 - Site styled with NeverRest tokens (dogfooding).
 - Generates `llms.txt` (index with summaries) and serves each guideline as raw `.md` at a stable URL, so web-capable agents outside the plugin can read single files.

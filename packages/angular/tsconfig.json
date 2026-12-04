@@ -13,7 +13,7 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@neverrest/angular/core": [
+      "@neverrestdev/angular/core": [
         "./core/src/public-api.ts"
       ]
     }

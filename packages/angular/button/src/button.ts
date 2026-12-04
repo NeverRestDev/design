@@ -1,5 +1,5 @@
 import { computed, Directive, DOCUMENT, inject, input } from '@angular/core';
-import { warnIfStylesMissing } from '@neverrest/angular/core';
+import { warnIfStylesMissing } from '@neverrestdev/angular/core';
 
 
 export type NrButtonVariant = 'primary' | 'secondary' | 'ghost';

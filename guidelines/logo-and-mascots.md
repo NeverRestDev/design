@@ -8,7 +8,7 @@ order: 6
 
 ## Logo
 
-The logo is the **pixel astronaut**: white suit with violet shading, cyan visor, floating with a green drink, on a dark starfield. Files: `logo/logo` in [downloads](/downloads/) and `@neverrest/assets`.
+The logo is the **pixel astronaut**: white suit with violet shading, cyan visor, floating with a green drink, on a dark starfield. Files: `logo/logo` in [downloads](/downloads/) and `@neverrestdev/assets`.
 
 ## Wordmark
 

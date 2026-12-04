@@ -1,7 +1,7 @@
 {
-  "name": "@neverrest/angular",
+  "name": "@neverrestdev/angular",
   "version": "0.0.0",
-  "description": "NeverRest Angular components wrapping @neverrest/css",
+  "description": "NeverRest Angular components wrapping @neverrestdev/css",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -10,13 +10,14 @@
   },
   "publishConfig": {
     "access": "public",
-    "directory": "dist"
+    "directory": "dist",
+    "registry": "https://npm.pkg.github.com"
   },
   "sideEffects": false,
   "peerDependencies": {
     "@angular/common": ">=21.0.0 <23.0.0",
     "@angular/core": ">=21.0.0 <23.0.0",
-    "@neverrest/css": "workspace:^"
+    "@neverrestdev/css": "workspace:^"
   },
   "dependencies": {
     "tslib": "^2.3.0"
@@ -33,7 +34,7 @@
     "@angular/compiler-cli": "~21.2.26",
     "@angular/core": "~21.2.26",
     "@angular/platform-browser": "~21.2.26",
-    "@neverrest/css": "workspace:^",
+    "@neverrestdev/css": "workspace:^",
     "jsdom": "^28.1.0",
     "ng-packagr": "~21.2.7",
     "rxjs": "~7.8.2",

@@ -28,7 +28,7 @@
 1. A guideline added without `summary`/`title` → build fails loudly (not a skill row with "undefined"). Test in Task 3.
 2. A token renamed or removed → stale token blocks and dangling `var(--nr-…)` references fail CI instead of rendering empty. Tests in Task 3 and Task 6.
 3. Pixel art scaled with smoothing → blurred brand assets. Test in Task 5 asserts no new colors appear after upscaling.
-4. Angular consumer forgets `@neverrest/css` → unstyled components silently. `@neverrest/css` is a `peerDependency` (pnpm warns) and the package README's first line says to import it; test in Task 7 checks package.json.
+4. Angular consumer forgets `@neverrestdev/css` → unstyled components silently. `@neverrestdev/css` is a `peerDependency` (pnpm warns) and the package README's first line says to import it; test in Task 7 checks package.json.
 5. Skill references a path that the plugin install or site doesn't serve → agent opens nothing. Test in Task 8 asserts every referenced file exists; Task 9 asserts `/guidelines/<name>.md` exists in site output for every guideline.
 
 ---
@@ -78,7 +78,7 @@ skills/neverrest-brand/SKILL.md, .claude-plugin/{marketplace.json,plugin.json}
 
 **Interfaces:**
 - Produces `loadTokens(): Promise<Record<string, {value: string, type: string, path: string[], description?: string}>>` (flat, keyed by dot path, aliases resolved) in `scripts/lib/load-tokens.mjs`.
-- Produces package exports: `@neverrest/tokens/tokens.css`, `/tailwind.css`, `/tokens.json`, `.` → `dist/tokens.js` + `dist/tokens.d.ts`.
+- Produces package exports: `@neverrestdev/tokens/tokens.css`, `/tailwind.css`, `/tokens.json`, `.` → `dist/tokens.js` + `dist/tokens.d.ts`.
 - CSS var naming: path joined with `-`, prefixed: `color.text-muted` → `--nr-color-text-muted`. Tailwind: `@theme { --color-nr-surface: …; --font-nr-display: …; }`.
 
 Token values (DTCG `$value`/`$type`):
@@ -111,7 +111,7 @@ Primitives = `color.night.*`, `ink`, `mist`, `violet`, `cyan`, `orange`, `lime`,
   - `tailwind.css` starts with `@theme` and contains `--color-nr-surface: #10121f;`
   - `tokens.json` `discord.role.cosmo === "#e3502b"`
   - `loadTokens()` resolves `color.text` to `#f4f3f8` and returns tier for each token
-- [ ] **Step 2:** Run `pnpm --filter @neverrest/tokens test`. Expected: FAIL (no dist).
+- [ ] **Step 2:** Run `pnpm --filter @neverrestdev/tokens test`. Expected: FAIL (no dist).
 - [ ] **Step 3:** Write token JSON, `load-tokens.mjs`, and `sd.config.mjs` (Style Dictionary 4, platforms `css`, `tailwind` (custom format), `js` with `typescript/es6-declarations`). Package `build` = `style-dictionary build --config sd.config.mjs`.
 - [ ] **Step 4:** Build + test. Expected: PASS.
 - [ ] **Step 5:** Commit `feat(tokens): v0 tokens and build`.
@@ -162,8 +162,8 @@ Content sources (clone shallow): `NeverRestDev/neverrest-website` (`index.html`,
 - Create: `packages/assets/{package.json,build.mjs,fonts.css}`, `packages/assets/src/{logo,mascots,planets,backgrounds,fonts}/…`, `packages/assets/test/assets.test.mjs`
 
 **Interfaces:**
-- Produces: `@neverrest/assets/fonts.css` (`@font-face` for the three families with relative `./fonts/*.woff2` URLs, `font-display: swap`); `dist/<group>/<name>-<size>.{png,webp}` for sizes `64,128,256,512,1024`; `dist/favicon/{favicon.ico,icon-192.png,icon-512.png,apple-touch-icon.png}` from `logo`; `dist/manifest.json` listing every asset `{group, name, files: [{size, format, path}]}` (consumed by Task 9).
-- Fonts.css lives here, not in `@neverrest/css` (keeps font URLs relative; my call, deviation from spec wording).
+- Produces: `@neverrestdev/assets/fonts.css` (`@font-face` for the three families with relative `./fonts/*.woff2` URLs, `font-display: swap`); `dist/<group>/<name>-<size>.{png,webp}` for sizes `64,128,256,512,1024`; `dist/favicon/{favicon.ico,icon-192.png,icon-512.png,apple-touch-icon.png}` from `logo`; `dist/manifest.json` listing every asset `{group, name, files: [{size, format, path}]}` (consumed by Task 9).
+- Fonts.css lives here, not in `@neverrestdev/css` (keeps font URLs relative; my call, deviation from spec wording).
 
 Source mapping from website `assets/source/`: `Logo.png` → `logo/logo.png`; `astronaut.png`, `cosmo.png` → `mascots/`; planet PNGs (Mercury…Andromeda, MilkyWay, earth, mars, saturn) → `planets/` lowercased; fonts + OFL files → `src/fonts/`. Skip `assets/inspiration/`.
 
@@ -172,7 +172,7 @@ Source mapping from website `assets/source/`: `Logo.png` → `logo/logo.png`; `a
   - upscaling `mascots/cosmo` to 1024 introduces no colors absent from the source (compare raw RGBA palettes via sharp; allow alpha-0 pixels)
   - `manifest.json` entries match files on disk
   - `fonts.css` URLs all resolve to existing files
-- [ ] **Step 2:** Run `pnpm --filter @neverrest/assets test`. Expected: FAIL.
+- [ ] **Step 2:** Run `pnpm --filter @neverrestdev/assets test`. Expected: FAIL.
 - [ ] **Step 3:** Implement `build.mjs` with sharp (`kernel: 'nearest'`, `fit: 'contain'`, transparent background); `files` in package.json = `dist`, `src/fonts`, `fonts.css`.
 - [ ] **Step 4:** Build + test. Expected: PASS.
 - [ ] **Step 5:** Commit `feat(assets): v0 asset package`.
@@ -183,8 +183,8 @@ Source mapping from website `assets/source/`: `Logo.png` → `logo/logo.png`; `a
 - Create: `packages/css/package.json`, `packages/css/src/{index.css,base/reset.css,base/typography.css}`, `packages/css/src/components/{button,card,badge,field,eyebrow,section-heading}.css`, `packages/css/build.mjs`, `packages/css/test/css.test.mjs`
 
 **Interfaces:**
-- Consumes: `@neverrest/tokens/tokens.css` (dependency), `@neverrest/assets/fonts.css` (peer, documented).
-- Produces exports `@neverrest/css` → `dist/neverrest.css` (bundled with lightningcss), `@neverrest/css/components/*.css`, `@neverrest/css/base/*.css` (source files).
+- Consumes: `@neverrestdev/tokens/tokens.css` (dependency), `@neverrestdev/assets/fonts.css` (peer, documented).
+- Produces exports `@neverrestdev/css` → `dist/neverrest.css` (bundled with lightningcss), `@neverrestdev/css/components/*.css`, `@neverrestdev/css/base/*.css` (source files).
 - Class contract (Angular in Task 7 relies on exactly these):
   - `.nr-button` + `.nr-button--primary|--secondary|--ghost`
   - `.nr-card`
@@ -211,13 +211,13 @@ Source mapping from website `assets/source/`: `Logo.png` → `logo/logo.png`; `a
 
 **Interfaces:**
 - Consumes: CSS class contract from Task 6.
-- Produces (one secondary entry point each, `@neverrest/angular/<name>`):
+- Produces (one secondary entry point each, `@neverrestdev/angular/<name>`):
   - `NrButton` directive, selector `button[nrButton], a[nrButton]`, `variant = input<'primary'|'secondary'|'ghost'>('primary')`, host classes `nr-button nr-button--<variant>`.
   - `NrCard` component `nr-card`, host class `nr-card`, `<ng-content>`.
   - `NrBadge` component `nr-badge`, `tone = input<'violet'|'cyan'|'orange'|'neutral'>('neutral')`.
   - `NrInput` directive `input[nrInput], textarea[nrInput]` (host class `nr-input`, auto `id` if none) + `NrFormField` component `nr-form-field` with `label = input.required<string>()`, `hint = input<string>()`, `error = input<string | null>(null)`; queries `NrInput` via `contentChild.required`, renders `<label for>` bound to input id, sets `aria-describedby` to hint/error ids and `aria-invalid="true"` when `error()` is set.
   - `NrEyebrow` component `nr-eyebrow`, `index = input<number>()`, renders `01 / ` (zero-padded 2) before projected text when set.
-- `package.json`: `peerDependencies` `@angular/core ^21`, `@angular/common ^21`, `@neverrest/css workspace:^`. No `styles`/`styleUrl` in any component.
+- `package.json`: `peerDependencies` `@angular/core ^21`, `@angular/common ^21`, `@neverrestdev/css workspace:^`. No `styles`/`styleUrl` in any component.
 
 - [ ] **Step 1: Write failing specs** (Vitest via `@angular/build:unit-test`), one per entry point:
   - `NrButton` on `<button nrButton variant="ghost">` → classes `nr-button nr-button--ghost`
@@ -225,9 +225,9 @@ Source mapping from website `assets/source/`: `Logo.png` → `logo/logo.png`; `a
   - `NrFormField` with `error="Required"` → input has `aria-invalid="true"`, `aria-describedby` contains the error element id, label `for` equals input id
   - `NrEyebrow` with `index=1` text `Community` → text `01 / Community`
   - `NrCard` projects content
-  - package test: `package.json` lists `@neverrest/css` in `peerDependencies`; no component metadata has `styles`/`styleUrl(s)` (grep source)
-- [ ] **Step 2:** Run `pnpm --filter @neverrest/angular test`. Expected: FAIL.
-- [ ] **Step 3:** Implement; README first line: "Requires `@neverrest/css` and `@neverrest/assets/fonts.css` in your global styles."
+  - package test: `package.json` lists `@neverrestdev/css` in `peerDependencies`; no component metadata has `styles`/`styleUrl(s)` (grep source)
+- [ ] **Step 2:** Run `pnpm --filter @neverrestdev/angular test`. Expected: FAIL.
+- [ ] **Step 3:** Implement; README first line: "Requires `@neverrestdev/css` and `@neverrestdev/assets/fonts.css` in your global styles."
 - [ ] **Step 4:** Test + `ng build` (ng-packagr). Expected: PASS, `dist/` has 5 secondary entry points.
 - [ ] **Step 5:** Commit `feat(angular): v0 components`.
 
@@ -239,7 +239,7 @@ Source mapping from website `assets/source/`: `Logo.png` → `logo/logo.png`; `a
 **Interfaces:**
 - Consumes: `readGuidelines()`.
 - Produces `renderSkill(guidelines): string`; CLI writes `skills/neverrest-brand/SKILL.md`, `--check` exits 1 if different.
-- SKILL.md shape: frontmatter `name: neverrest-brand`, `description:` "Use for anything NeverRest-branded: UI, CSS/Angular components, website/Discord copy, Cosmo bot messages, embeds, banners, logos and assets." Body: 3-line rule block (read only the rows you need; values come from the files, don't guess; never store brand content in memory — at most "use the neverrest-brand skill"), then table `| Read when | File |` with `summary` and `${CLAUDE_PLUGIN_ROOT}/guidelines/<file>`, then one line each for tokens (`${CLAUDE_PLUGIN_ROOT}/tokens/` — source JSON, always present) and packages (`@neverrest/css`, `@neverrest/angular`), and fallback URL `https://brand.never-rest.ch/llms.txt`.
+- SKILL.md shape: frontmatter `name: neverrest-brand`, `description:` "Use for anything NeverRest-branded: UI, CSS/Angular components, website/Discord copy, Cosmo bot messages, embeds, banners, logos and assets." Body: 3-line rule block (read only the rows you need; values come from the files, don't guess; never store brand content in memory — at most "use the neverrest-brand skill"), then table `| Read when | File |` with `summary` and `${CLAUDE_PLUGIN_ROOT}/guidelines/<file>`, then one line each for tokens (`${CLAUDE_PLUGIN_ROOT}/tokens/` — source JSON, always present) and packages (`@neverrestdev/css`, `@neverrestdev/angular`), and fallback URL `https://brand.never-rest.ch/llms.txt`.
 - `marketplace.json`: name `neverrest`, one plugin `neverrest-brand` with `source: "./"`; `plugin.json` declares `skills: ["./skills/neverrest-brand"]`.
 
 - [ ] **Step 1: Write failing tests:** every guideline appears as a row; output ≤ 40 lines with the 10 v0 guidelines; every referenced `${CLAUDE_PLUGIN_ROOT}/…` path exists in repo; `--check` exits 1 after adding a fixture guideline.
@@ -254,7 +254,7 @@ Source mapping from website `assets/source/`: `Logo.png` → `logo/logo.png`; `a
 - Create: `apps/docs/{package.json,astro.config.mjs,src/content.config.ts}`, `apps/docs/src/components/{TokenSwatches.astro,TypeSpecimen.astro,Example.astro,AssetGrid.astro}`, `apps/docs/src/pages/{downloads.astro,guidelines/[name].md.ts}`, `apps/docs/src/content/docs/{index.mdx,build/*.mdx}`, `apps/docs/test/site.test.mjs`
 
 **Interfaces:**
-- Consumes: `guidelines/` (via `glob({ base: '../../guidelines', pattern: '*.md' })` loader in the `docs` collection), `@neverrest/tokens/tokens.json`, `@neverrest/css`, `@neverrest/assets` `manifest.json` + `fonts.css`.
+- Consumes: `guidelines/` (via `glob({ base: '../../guidelines', pattern: '*.md' })` loader in the `docs` collection), `@neverrestdev/tokens/tokens.json`, `@neverrestdev/css`, `@neverrestdev/assets` `manifest.json` + `fonts.css`.
 - Sidebar groups (spec order): Brand (index, voice, language), Visual (color, typography, logo-and-mascots, imagery), Channels (discord), Build (components, packages pages under `src/content/docs/build/`), Open decisions.
 - Site theme: Starlight custom CSS mapping `--sl-color-*` to `--nr-*`, fonts from assets. Dark only (disable theme toggle).
 - `Example.astro`: renders HTML slot live + shows CSS and Angular snippets in tabs.

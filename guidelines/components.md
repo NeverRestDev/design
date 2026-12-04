@@ -10,16 +10,16 @@ order: 9
 
 | Package | Use |
 |---|---|
-| `@neverrest/tokens` | CSS variables (`--nr-*`), Tailwind v4 theme, TS constants |
-| `@neverrest/css` | Framework-free CSS components (`nr-*` classes) |
-| `@neverrest/angular` | Angular components wrapping the CSS classes |
-| `@neverrest/assets` | Logo, mascots, planets, fonts (`fonts.css`) |
+| `@neverrestdev/tokens` | CSS variables (`--nr-*`), Tailwind v4 theme, TS constants |
+| `@neverrestdev/css` | Framework-free CSS components (`nr-*` classes) |
+| `@neverrestdev/angular` | Angular components wrapping the CSS classes |
+| `@neverrestdev/assets` | Logo, mascots, planets, fonts (`fonts.css`) |
 
 Global styles for any app:
 
 ```css
-@import '@neverrest/assets/fonts.css';
-@import '@neverrest/css';
+@import '@neverrestdev/assets/fonts.css';
+@import '@neverrestdev/css';
 ```
 
 ### With Tailwind v4
@@ -29,9 +29,9 @@ Declare the layer order first, so Tailwind's preflight can't wipe NeverRest comp
 ```css
 @layer theme, base, nr, components, utilities;
 @import 'tailwindcss';
-@import '@neverrest/tokens/tailwind.css';
-@import '@neverrest/assets/fonts.css';
-@import '@neverrest/css';
+@import '@neverrestdev/tokens/tailwind.css';
+@import '@neverrestdev/assets/fonts.css';
+@import '@neverrestdev/css';
 ```
 
 You get utilities like `bg-nr-surface`, `text-nr-violet` and `font-nr-display`, and `class="nr-button px-2"` works as expected.
@@ -52,5 +52,5 @@ Live examples and snippets: [Build → Components](/build/components/).
 ## Rules
 
 - Use semantic tokens (`--nr-color-surface`), never primitives (`--nr-color-night-800`).
-- Angular components never add visual CSS — change `@neverrest/css` instead.
+- Angular components never add visual CSS — change `@neverrestdev/css` instead.
 - Override with your own CSS outside `@layer nr`; it wins automatically.

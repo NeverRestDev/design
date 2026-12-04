@@ -1,5 +1,5 @@
 {
-  "name": "@neverrest/assets",
+  "name": "@neverrestdev/assets",
   "version": "0.0.0",
   "description": "NeverRest logo, mascots, planets, backgrounds and fonts",
   "license": "MIT",
@@ -10,7 +10,8 @@
     "directory": "packages/assets"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://npm.pkg.github.com"
   },
   "files": [
     "dist",

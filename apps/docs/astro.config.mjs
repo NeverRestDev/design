@@ -32,12 +32,12 @@ export default defineConfig({
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/SabFsKS5du' },
       ],
       editLink: { baseUrl: 'https://github.com/NeverRestDev/design/edit/main/guidelines/' },
-      // Components only: the @neverrest/css base (reset, typography) would restyle Starlight's own UI.
+      // Components only: the @neverrestdev/css base (reset, typography) would restyle Starlight's own UI.
       customCss: [
         './src/styles/layers.css',
-        '@neverrest/assets/fonts.css',
-        '@neverrest/tokens/tokens.css',
-        ...['button', 'card', 'badge', 'field', 'eyebrow', 'section-heading'].map((name) => `@neverrest/css/components/${name}.css`),
+        '@neverrestdev/assets/fonts.css',
+        '@neverrestdev/tokens/tokens.css',
+        ...['button', 'card', 'badge', 'field', 'eyebrow', 'section-heading'].map((name) => `@neverrestdev/css/components/${name}.css`),
         './src/styles/theme.css',
       ],
       components: { ThemeSelect: './src/components/Empty.astro' },

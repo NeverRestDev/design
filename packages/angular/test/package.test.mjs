@@ -6,9 +6,9 @@ import { join } from 'node:path';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 
-test('@neverrest/css is a peer dependency', async () => {
+test('@neverrestdev/css is a peer dependency', async () => {
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
-  assert.ok(pkg.peerDependencies['@neverrest/css']);
+  assert.ok(pkg.peerDependencies['@neverrestdev/css']);
 });
 
 test('no component ships its own styles', async () => {

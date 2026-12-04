@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, DOCUMENT, inject, input } from '@angular/core';
-import { warnIfStylesMissing } from '@neverrest/angular/core';
+import { warnIfStylesMissing } from '@neverrestdev/angular/core';
 
 
 export type NrBadgeTone = 'violet' | 'cyan' | 'orange' | 'neutral';

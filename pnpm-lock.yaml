@@ -26,13 +26,13 @@ importers:
       '@astrojs/starlight':
         specifier: ^0.43.2
         version: 0.43.2(@astrojs/markdown-remark@7.3.10)(astro@7.4.14(@astrojs/markdown-remark@7.3.10)(@types/node@26.6.11)(esbuild@0.28.2)(less@4.9.1)(sass@1.108.2)(yaml@2.9.1))(typescript@5.9.3)
-      '@neverrest/assets':
+      '@neverrestdev/assets':
         specifier: workspace:^
         version: link:../../packages/assets
-      '@neverrest/css':
+      '@neverrestdev/css':
         specifier: workspace:^
         version: link:../../packages/css
-      '@neverrest/tokens':
+      '@neverrestdev/tokens':
         specifier: workspace:^
         version: link:../../packages/tokens
       archiver:
@@ -72,7 +72,7 @@ importers:
       '@angular/platform-browser':
         specifier: ~21.2.26
         version: 21.2.26(@angular/common@21.2.26(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@21.2.26(@angular/compiler@21.2.26)(rxjs@7.8.2))
-      '@neverrest/css':
+      '@neverrestdev/css':
         specifier: workspace:^
         version: link:../css
       jsdom:
@@ -103,10 +103,10 @@ importers:
 
   packages/css:
     dependencies:
-      '@neverrest/assets':
+      '@neverrestdev/assets':
         specifier: workspace:^
         version: link:../assets
-      '@neverrest/tokens':
+      '@neverrestdev/tokens':
         specifier: workspace:^
         version: link:../tokens
     devDependencies:

@@ -6,7 +6,7 @@ status: v0
 order: 5
 ---
 
-Three families, each with one job. All are free (SIL Open Font License) and shipped in `@neverrest/assets` and the [downloads](/downloads/).
+Three families, each with one job. All are free (SIL Open Font License) and shipped in `@neverrestdev/assets` and the [downloads](/downloads/).
 
 <!-- tokens:typography.families -->
 | Role | Family | Full stack | Use |

@@ -12,13 +12,13 @@ const fakeDocument = (bg: string) =>
 describe('warnIfStylesMissing', () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it('warns once per document when @neverrest/css is not loaded', () => {
+  it('warns once per document when @neverrestdev/css is not loaded', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const doc = fakeDocument('');
     warnIfStylesMissing(doc);
     warnIfStylesMissing(doc);
     expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn.mock.calls[0][0]).toContain('@neverrest/css');
+    expect(warn.mock.calls[0][0]).toContain('@neverrestdev/css');
   });
 
   it('stays quiet when the tokens are present', () => {
@@ -39,6 +39,6 @@ describe('warnIfStylesMissing', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const fixture = TestBed.createComponent(Host);
     await fixture.whenStable();
-    expect(warn).toHaveBeenCalledWith(expect.stringContaining('@neverrest/css'));
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining('@neverrestdev/css'));
   });
 });

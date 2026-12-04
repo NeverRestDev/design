@@ -25,5 +25,5 @@ description: Use for anything NeverRest-branded — UI, CSS or Angular component
 | The UI component set (button, card, badge, form field, eyebrow, section heading) and which package to use. Read before building any NeverRest UI. | `../../guidelines/components.md` |
 | Brand questions not settled yet (conflicting colors, missing vector logo, language). Read before relying on any value marked as open, or when proposing brand changes. | `../../guidelines/open-decisions.md` |
 
-- Token values (JSON): `../../tokens/` — packages `@neverrest/tokens`, `@neverrest/css`, `@neverrest/angular`, `@neverrest/assets`.
+- Token values (JSON): `../../tokens/` — packages `@neverrestdev/tokens`, `@neverrestdev/css`, `@neverrestdev/angular`, `@neverrestdev/assets`.
 - Without this repo: https://brand.never-rest.ch/llms.txt and https://brand.never-rest.ch/guidelines/<name>.md

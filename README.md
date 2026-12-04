@@ -27,34 +27,43 @@ Other agents: start at https://brand.never-rest.ch/llms.txt and fetch single top
 
 | Package | What |
 |---|---|
-| [`@neverrest/tokens`](packages/tokens) | CSS variables (`--nr-*`), Tailwind v4 theme, TS constants |
-| [`@neverrest/css`](packages/css) | Framework-free components (`nr-*` classes) |
-| [`@neverrest/angular`](packages/angular) | Angular components wrapping the CSS |
-| [`@neverrest/assets`](packages/assets) | Logo, mascots, planets, backgrounds, fonts |
+| [`@neverrestdev/tokens`](packages/tokens) | CSS variables (`--nr-*`), Tailwind v4 theme, TS constants |
+| [`@neverrestdev/css`](packages/css) | Framework-free components (`nr-*` classes) |
+| [`@neverrestdev/angular`](packages/angular) | Angular components wrapping the CSS |
+| [`@neverrestdev/assets`](packages/assets) | Logo, mascots, planets, backgrounds, fonts |
+
+Packages are on GitHub Packages. Add this to your project's `.npmrc` and authenticate with a GitHub token that has `read:packages`:
+
+```text
+@neverrestdev:registry=https://npm.pkg.github.com
+```
 
 ```sh
-pnpm add @neverrest/css @neverrest/assets   # + @neverrest/angular for Angular apps
+pnpm add @neverrestdev/css @neverrestdev/assets   # + @neverrestdev/angular for Angular apps
 ```
 
 ```css
-@import '@neverrest/assets/fonts.css';
-@import '@neverrest/css';
+@import '@neverrestdev/assets/fonts.css';
+@import '@neverrestdev/css';
 ```
 
 With Tailwind v4, declare `@layer theme, base, nr, components, utilities;` before importing Tailwind — see [Components](guidelines/components.md#with-tailwind-v4).
 
 ## Working in this repo
 
+Install [mise](https://mise.jdx.dev), then:
+
 ```sh
-pnpm install
-pnpm build    # all packages + guide site
-pnpm test
-pnpm sync     # after editing guidelines/ or tokens/
-pnpm --filter docs dev
+mise trust && mise install
+mise run setup
+mise run dev    # guide site with hot reload
 ```
 
+`mise run test`, `mise run lint`, and `mise run gen` after editing `guidelines/` or `tokens/`. `mise tasks` lists everything.
+
 - `guidelines/*.md` is the source of truth for content, `tokens/*.json` for values. Never hand-write a value in a guideline — see [AGENTS.md](AGENTS.md).
-- Add a changeset (`pnpm changeset`) for every change to a published package. Merging to `main` opens a release PR; merging that publishes to npm. Every push to `main` deploys the guide.
+- Add a changeset (`pnpm changeset`) for every change to a published package. Merging to `main` opens a release PR; merging that publishes to GitHub Packages. Every push to `main` deploys the guide.
+- [Architecture](docs/architecture.md), [decisions](docs/adr/), [working with coding agents](docs/agents.md). Ecosystem conventions and per-OS setup: the `conventions` repo.
 
 ## License
 

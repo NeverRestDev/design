@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
-import { warnIfStylesMissing } from '@neverrest/angular/core';
+import { warnIfStylesMissing } from '@neverrestdev/angular/core';
 
 
 @Component({
